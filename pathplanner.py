@@ -1,3 +1,38 @@
+"""
+=++============================================================================++
+
+ENGR 13000 Fall 2026
+
+
+Program Description
+
+    This program finds path for each robot to cover its assigned region with reasonable efficiency.  
+
+
+Assignment Information
+
+    Assignment:     Project 4
+
+    Author:         Tarun Jaikumar, tjaikuma@purdue.edu and Claude
+
+    Team ID:        3
+
+
+    
+
+ACADEMIC INTEGRITY STATEMENT
+
+I have not used source code obtained from any other unauthorized
+
+source, either modified or unmodified. Neither have I provided
+
+access to my code to another. The project I am submitting
+
+is my own original work.
+
+=++============================================================================++
+
+"""
 # this file plans the path each robot drives to clean every cell in its region
 import numpy as np
 from regions import regions

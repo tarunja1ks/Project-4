@@ -1,3 +1,38 @@
+"""
+=++============================================================================++
+
+ENGR 13000 Fall 2026
+
+
+Program Description
+
+    This program takes input of a map and different robot starting positions, performs error checking on the input, and outputs a GIF of robots covering a region and cleaning it. 
+
+
+Assignment Information
+
+    Assignment:     Project 4
+
+    Author:         Tarun Jaikumar, tjaikuma@purdue.edu and Claude for some parts
+
+    Team ID:        3
+
+
+    
+
+ACADEMIC INTEGRITY STATEMENT
+
+I have not used source code obtained from any other unauthorized
+
+source, either modified or unmodified. Neither have I provided
+
+access to my code to another. The project I am submitting
+
+is my own original work.
+
+=++============================================================================++
+
+"""
 # main file: reads and checks the map, splits the floor between robots, plans their paths and saves a gif
 import sys
 import numpy as np

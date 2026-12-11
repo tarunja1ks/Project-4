@@ -1,3 +1,38 @@
+"""
+=++============================================================================++
+
+ENGR 13000 Fall 2026
+
+
+Program Description
+
+    This program assigns a region for each robot to clean and performs the fast sweeping algorithm to create a travel time cost grid for each robot. 
+
+
+Assignment Information
+
+    Assignment:     Project 4
+
+    Author:         Tarun Jaikumar, tjaikuma@purdue.edu 
+
+    Team ID:        3
+
+
+    
+
+ACADEMIC INTEGRITY STATEMENT
+
+I have not used source code obtained from any other unauthorized
+
+source, either modified or unmodified. Neither have I provided
+
+access to my code to another. The project I am submitting
+
+is my own original work.
+
+=++============================================================================++
+
+"""
 # this file is to do assigning cleaning regions to each robot
 import numpy as np
 class regions:
