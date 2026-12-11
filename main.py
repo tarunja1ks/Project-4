@@ -57,20 +57,21 @@ def read_input(filename, robot_positions):
 
 def make_gif(grid, labels, paths, gif_name):
     # one square per cell: walls black, dirty cells a light version of the robot's color, cleaned cells full color
-    image = np.zeros((grid.shape[0], grid.shape[1], 3), dtype=np.uint8)
+    image = np.zeros((grid.shape[0], grid.shape[1], 3), dtype=np.uint8) # making an image same size as the input grid
     for i in range(len(paths)):
-        image[labels == i] = np.array(COLORS[i % len(COLORS)]) // 3 + 170
+        image[labels == i] = np.array(COLORS[i % len(COLORS)]) // 3 + 170 # assigning each cell in the image to the color of the robot region and making it dimmer
 
+    # generating the frames
     frames = []
-    for step in range(max(len(path) for path in paths)):
-        for i in range(len(paths)):
-            if step < len(paths[i]):
-                image[paths[i][step]] = COLORS[i % len(COLORS)]
+    for step in range(max(len(path) for path in paths)): # going through the maximum path size
+        for i in range(len(paths)): #
+            if step < len(paths[i]): # making sure we stil under the corresponding path
+                image[paths[i][step]] = COLORS[i % len(COLORS)] # assigning to the actual color once the path covers the frame
         frame = image.copy()
         for i in range(len(paths)):
             frame[paths[i][min(step, len(paths[i]) - 1)]] = (255, 255, 255) # robots are white squares
-        frames.append(Image.fromarray(frame).resize((grid.shape[1] * 15, grid.shape[0] * 15), Image.NEAREST))
-    frames[0].save(gif_name, save_all=True, append_images=frames[1:], duration=50, loop=0)
+        frames.append(Image.fromarray(frame).resize((grid.shape[1] * 15, grid.shape[0] * 15), Image.NEAREST)) # adding it to the gif
+    frames[0].save(gif_name, save_all=True, append_images=frames[1:], duration=50, loop=0) # saving it to the gif 
 
 
 def main():
@@ -84,14 +85,14 @@ def main():
     # assign cells and move robots to the middle of their regions until nobody moves
     # (capped at 25 rounds in case two robots keep swapping back and forth)
     region_maker = regions()
-    centers = np.array(robot_positions)
+    centers = np.array(robot_positions) # finding the robot current position
     moved = True
     rounds = 0
-    while moved and rounds < 25:
+    while moved and rounds < 25: # doing 25 assign center rounds
         labels = region_maker.assign_regions(centers, grid)
-        centers, moved = region_maker.move_robots(labels, centers)
+        centers, moved = region_maker.move_robots(labels, centers) # moving the robot to the center as best as possible
         rounds += 1
-    labels = region_maker.assign_regions(centers, grid)
+    labels = region_maker.assign_regions(centers, grid) # assigning regions and making labels on the grid
 
     if np.any((grid == 1) & (labels == -1)):
         sys.exit("Error: some open cells can't be reached by any robot, so not every cell can be cleaned")
@@ -100,11 +101,11 @@ def main():
     paths = []
     cleaned = np.zeros(grid.shape, dtype=bool)
     for i in range(len(robot_positions)): # plan a path for each robot
-        paths.append(planner.plan_coverage(grid, labels, i, robot_positions[i]))
+        paths.append(planner.plan_coverage(grid, labels, i, robot_positions[i])) # plan coverage plans the coverage cleaning path
         for cell in paths[i]:
-            cleaned[cell] = True
+            cleaned[cell] = True # making cleaned cells true
 
-    if np.any((grid == 1) & ~cleaned):
+    if np.any((grid == 1) & ~cleaned): # checking if any cell still 0 meaning not everything cleaned
         sys.exit("Error: not every open cell was cleaned")
 
     for i in range(len(paths)):
@@ -113,7 +114,7 @@ def main():
 
     gif_name = filename.replace(".txt", ".gif")
     make_gif(grid, labels, paths, gif_name)
-    print(f"saved the animation to {gif_name}")
+    print(f"saved the animation to {gif_name}") # saving the gif
 
 
 main()
